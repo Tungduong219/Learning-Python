@@ -8,5 +8,15 @@
         "ten_khoan": "Mua ô tô",
         "so_tien": 900000,
         "danh_muc": "đẹp"
+    },
+    {
+        "ten_khoan": "bánh mù",
+        "so_tien": 200000,
+        "danh_muc": "ăn uống"
+    },
+    {
+        "ten_khoan": "Ô tô",
+        "so_tien": 200000000,
+        "danh_muc": "mua sắm"
     }
 ]

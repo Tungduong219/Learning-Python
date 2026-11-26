@@ -27,23 +27,27 @@ def nhap_khoan_chi():
     }
     return data_python
 
-
-try:
-    with open(F_PATH, encoding = 'utf-8') as file:
-        data = json.load(file)
-    if not isinstance(data,list):
-        print("Dữ liệu trong file không ở dạng danh sách hợp lệ!")
+def main():
+    try:
+        with open(F_PATH, encoding = 'utf-8') as file:
+            data = json.load(file)
+        if not isinstance(data,list):
+            print("Dữ liệu trong file không ở dạng danh sách hợp lệ!")
+            sys.exit()
+    except FileNotFoundError:
+        print("File chưa tồn tại , khởi tạo file mới!")
+        data = []
+    except json.JSONDecodeError:
+        print("File bị lỗi không thực hiện chương trình!")
         sys.exit()
-except FileNotFoundError:
-    print("File chưa tồn tại , khởi tạo file mới!")
-    data = []
-except json.JSONDecodeError:
-    print("File bị lỗi không thực hiện chương trình!")
-    sys.exit()
 
-data_python = nhap_khoan_chi()
-data.append(data_python)
-with open(F_PATH,'w',encoding = 'utf-8') as f:
-    json.dump(data, f, ensure_ascii = False, indent =4)
-    print("Đã lưu thành công")
-print(json.dumps(data, indent = 4, ensure_ascii= False))
+    data_python = nhap_khoan_chi()
+    data.append(data_python)
+    with open(F_PATH,'w',encoding = 'utf-8') as f:
+        json.dump(data, f, ensure_ascii = False, indent =4)
+        print("Đã lưu thành công")
+    print(json.dumps(data, indent = 4, ensure_ascii= False))
+
+if (__name__ == '__main__'):
+    main()
+
