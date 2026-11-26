@@ -18,5 +18,24 @@
         "ten_khoan": "Ô tô",
         "so_tien": 200000000,
         "danh_muc": "mua sắm"
+    },
+    {
+        "ten_khoan": "Đẹp zai",
+        "so_tien": 2000000,
+        "danh_muc": "lương",
+        "loai_khoan": "THU"
+    },
+    {
+        "ten_khoan": "tiền lương",
+        "so_tien": 20000000000,
+        "danh_muc": "lương",
+        "loai_khoan": "THU"
+    },
+    {
+        "ten_khoan": "mua bánh mì",
+        "so_tien": 20000,
+        "danh_muc": "ăn uống",
+        "loai_khoan": "CHI",
+        "ngay": "2026-03-03"
     }
 ]
