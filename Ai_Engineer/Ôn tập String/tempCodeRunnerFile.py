@@ -1,0 +1,1 @@
+name1 = " ".join(name_sp)
