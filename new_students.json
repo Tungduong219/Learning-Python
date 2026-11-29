@@ -1,0 +1,32 @@
+[
+    {
+        "ma_sv": "SV01",
+        "ten": "Đỗ Tùng Dương",
+        "lop": "A01",
+        "diem": 8.5
+    },
+    {
+        "ma_sv": "SV02",
+        "ten": "Nguyễn Văn An",
+        "lop": "A02",
+        "diem": 7
+    },
+    {
+        "ma_sv": "SV03",
+        "ten": "Trần Thị Bình",
+        "lop": "A01",
+        "diem": 9.5
+    },
+    {
+        "ma_sv": "SV04",
+        "ten": "Lê Hoàng Nam",
+        "lop": "A03",
+        "diem": 0
+    },
+    {
+        "ma_sv": "SV05",
+        "ten": "Phạm Thùy Linh",
+        "lop": "A02",
+        "diem": 10
+    }
+]
