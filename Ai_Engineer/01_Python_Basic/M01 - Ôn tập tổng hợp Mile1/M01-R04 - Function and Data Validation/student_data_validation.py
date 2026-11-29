@@ -4,7 +4,7 @@ def validate_student(students):
         return False
     require_key = ("ma_sv","ten","lop","diem")
     for key in require_key:
-        if key not in students.keys():
+        if key not in students:
             print("Dữ liệu đầu vào không có đủ các key yêu cầu!")
             return False
     #Kiểm tra Mã sinh viên, tên và lớp phải là chuỗi.
