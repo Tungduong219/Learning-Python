@@ -1,0 +1,20 @@
+{
+  "include": [
+    "Ai_Engineer",
+    "other_python_projects"
+  ],
+  "exclude": [
+    ".venv",
+    "**/__pycache__"
+  ],
+  "venvPath": ".",
+  "venv": ".venv",
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": [
+        "."
+      ]
+    }
+  ]
+}
