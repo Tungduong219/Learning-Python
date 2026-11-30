@@ -1,7 +1,7 @@
 import export_stock
-from import_stock import import_stock
 import inventory_manager
 import inventory_summary
+from import_stock import import_stock
 
 
 def menu(products):
