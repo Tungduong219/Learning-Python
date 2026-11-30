@@ -9,6 +9,24 @@
         "ma_sv": "SV02",
         "ten": "Bình",
         "lop": "A02",
-        "diem": 7.5
+        "diem": 7
+    },
+    {
+        "ma_sv": "SV03",
+        "ten": "Nam",
+        "lop": "A01",
+        "diem": 9
+    },
+    {
+        "ma_sv": "SV04",
+        "ten": "Nam",
+        "lop": "A01",
+        "diem": 9
+    },
+    {
+        "ma_sv": "SV05",
+        "ten": "Nam",
+        "lop": "A01",
+        "diem": 9
     }
 ]
