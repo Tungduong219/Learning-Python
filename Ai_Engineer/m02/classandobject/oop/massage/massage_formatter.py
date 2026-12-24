@@ -18,7 +18,7 @@ class BracketFormatter(Message):
 
 class TagFormatter(Message):
     def format(self):
-        return (f"<{super().format()}>")
+        return (f"<{super().format()}>") 
 
 class CombinedFormatter(BracketFormatter, TagFormatter):
     def format(self):
