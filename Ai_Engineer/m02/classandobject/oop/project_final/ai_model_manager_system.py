@@ -441,18 +441,32 @@ def main():
     #     print(next(iterator))
     # except StopIteration:
     #     print("Đã duyệt hết model! ")
-    it1 = iter(manager)
-    it2 = it1
+    # it1 = iter(manager)
+    # it2 = it1
 
-    print(it1 is it2)
+    # print(it1 is it2)
 
-    print(next(it1))
-    print(next(it1))
+    # print(next(it1))
+    # print(next(it1))
 
-    print(next(it2))
+    # print(next(it2))
 
-    print(next(it1))
-    print(next(it2))
+    # print(next(it1))
+    # print(next(it2))
+
+    manager = ModelManager()
+
+    manager.add_model(ThresholdModel("AI A", 0.5))
+    manager.add_model(ThresholdModel("AI B", 1))
+    manager.add_model(ThresholdModel("AI C", 0.8))
+
+    it = iter(manager)
+    while True:
+        model = next(it,None)
+        if model is None:
+            print("Iterater đã cạn kiệt! ")
+            break
+        print(model)
 
 
 if __name__ == "__main__":
