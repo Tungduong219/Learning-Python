@@ -35,6 +35,9 @@ class AIModel(ABC):
         result = []
         return result
 
+    def __call__(self, data):
+        return self.predict(data)
+
 class ThresholdModel(AIModel):
     def __init__(self, name, threshold):
         self.threshold = threshold
@@ -73,6 +76,21 @@ class ThresholdModel(AIModel):
 
     def __repr__(self):
         return f"{self.__class__.__name__}(name = {self.name!r}, Threshold = {self.threshold!r}) "
+
+    def __eq__(self, other):
+        if not isinstance(other, ThresholdModel):
+            return NotImplemented
+        return self.name == other.name and self.threshold == other.threshold
+
+    def __lt__(self, other):
+        if not isinstance(other, ThresholdModel):
+            return NotImplemented
+        return self.threshold < other.threshold
+
+    # def __gt__(self, other):
+    #     if not isinstance(other, ThresholdModel):
+    #         return NotImplemented
+    #     return self.threshold > other.threshold
 
 class ConstantModel(AIModel):
     def __init__(self,name, label):
@@ -234,6 +252,13 @@ class ModelManager:
             return None
         best_model = max(result, key = lambda r :r["score"] )
         return best_model
+
+    def __getitem__(self, index):
+        print(f"Đang truy cập index:{index}")
+        return self.__models[index]
+
+    def __contains__(self, name):
+        return self.find_model(name) is not None
         
 
 
@@ -323,21 +348,112 @@ def main():
 
     # print(repr(model2))
     # # ConstantModel(name='Constant AI', label=1)
+    # manager = ModelManager()
+
+    # print(len(manager))
+
+    # manager.add_model(ThresholdModel("Model A", 0.5))
+    # manager.add_model(ConstantModel("Model B", 1))
+
+    # print(len(manager))
+    # print(manager.model_count)
+
+    # manager.remove_model("Model A")
+
+    # print(len(manager))
+
+    # assert len(manager) == manager.model_count
+    # model1 = ThresholdModel("Spam Detector", 0.5)
+    # model2 = ThresholdModel("Spam Detector", 0.5)
+    # model3 = model1
+
+    # print(model1 == model2)
+    # print(model1 is model2)
+
+    # print(model1 == model3)
+    # print(model1 is model3)
+
+    # print(id(model1))
+    # print(id(model2))
+    # print(id(model3))
+    # model1 = ThresholdModel("AI A", 0.5)
+    # model2 = ThresholdModel("AI B", 0.8)
+    # model3 = ThresholdModel("AI C", 0.2)
+
+    # print(model1 < model2)
+    # print(model1 > model3)
+    # print(model2 < model3)
+
+    # models = [model1, model2, model3]
+
+    # print(max(models).name)
+    # print(min(models).name)
+
+    # sorted_models = sorted(models)
+
+    # for model in sorted_models:
+    #     print(model.name, model.threshold)
+
+    # print(model1 < model2)
+    # print(model1 > model2)
+
+    # models = [model1, model2, model3]
+
+    # print(max(models).name)
+    # print(min(models).name)
+
+    # for model in sorted(models):
+    #     print(model.name, model.threshold)
+    # model1 = ThresholdModel("AI A", 0.5)
+    # model2 = ConstantModel("AI B", 1)
+    # model3 = ThresholdModel()
+
+    # data = [0.2, 0.8, 0.6, 0.1]
+
+    # print(model1(data))
+    # print(model2(data))
+
+    # print(callable(model1))
+    # print(callable(model2))
+
+    # assert model1(data) == model1.predict(data)
+    # assert model2(data) == model2.predict(data)
     manager = ModelManager()
 
-    print(len(manager))
+    manager.add_model(ThresholdModel("AI A", 0.5))
+    manager.add_model(ConstantModel("AI B", 1))
+    manager.add_model(ThresholdModel("AI C", 0.8))
 
-    manager.add_model(ThresholdModel("Model A", 0.5))
-    manager.add_model(ConstantModel("Model B", 1))
+    # for model in manager:
+    #     print(model)
 
-    print(len(manager))
-    print(manager.model_count)
+    # print("Kiểm thử thành công!")
 
-    manager.remove_model("Model A")
+    # iterator = iter(manager)
+    # print(type(manager))
+    # print(type(iterator))
 
-    print(len(manager))
+    # print(next(iterator))
+    # print(next(iterator))
+    # print(next(iterator))
 
-    assert len(manager) == manager.model_count
+    # try:
+    #     print(next(iterator))
+    # except StopIteration:
+    #     print("Đã duyệt hết model! ")
+    it1 = iter(manager)
+    it2 = it1
+
+    print(it1 is it2)
+
+    print(next(it1))
+    print(next(it1))
+
+    print(next(it2))
+
+    print(next(it1))
+    print(next(it2))
+
 
 if __name__ == "__main__":
     main()
